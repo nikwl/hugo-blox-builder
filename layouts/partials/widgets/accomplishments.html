@@ -22,10 +22,15 @@
             {{- with .organization_url}}<a href="{{.}}" target="_blank" rel="noopener">{{end -}}
             {{- .organization | markdownify | emojify -}}
             {{- with .organization_url}}</a>{{end -}}
-
+            
+            {{ if .organization }}
             <span class="middot-divider"></span>
+            {{end}}
 
+            {{ if .date_start}}
             {{ (time .date_start).Format ($page.Params.date_format | default "Jan 2006") }}
+            {{end}}
+
             {{ if .date_end}}
             – {{ (time .date_end).Format ($page.Params.date_format | default "Jan 2006") }}
             {{end}}
